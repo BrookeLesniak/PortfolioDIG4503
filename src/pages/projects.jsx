@@ -6,6 +6,8 @@ import roseAndReignImg from '../assests/roseAndReign.png';
 import cutPaperImg from '../assests/cutPaper.jpeg';
 import mixedMediaImg from '../assests/mixedMedia.jpeg';
 import acrylicImg from '../assests/AcrylicOnCanvas.jpeg';
+import reelifyImg from '../assests/reelify.png';
+import wanderlustImg from '../assests/wanderlust.png';
 import './projects.css';
 
 const webProjects = [
@@ -14,6 +16,7 @@ const webProjects = [
     desc: 'A UCF capstone project — a platform connecting tattoo artists with clients, featuring artist discovery, portfolio browsing, and appointment booking.',
     image: inkSeekImg,
     url: 'https://students.gaim.ucf.edu/~ja768955/DIG4172/inkseek/',
+    repo: 'https://github.com/to236663/inkseek',
   },
   {
     title: 'Modesaic',
@@ -23,21 +26,24 @@ const webProjects = [
   },
   {
     title: 'Reelify',
-    desc: 'A movie tracker app built with vanilla JS and Firebase. Browse movies, track what you\'ve watched, save favorites, and leave star ratings and community reviews.',
-    image: null,
-    url: 'https://github.com/BrookeLesniak/midterm',
+    desc: 'A movie tracker app built with vanilla JS, Firebase, claude, and TMDB API. Browse movies, track what you\'ve watched, save favorites, and leave star ratings and community reviews, all with cloud storage.',
+    image: reelifyImg,
+    url: 'https://movietrackermidterm.netlify.app/pages/browse',
+    repo: 'https://github.com/BrookeLesniak/midterm',
   },
   {
     title: 'Wanderlust',
-    desc: 'A travel wishlist app built with vanilla JS. Browse destinations by region, save favorites, add personal notes and star ratings, and organize destinations into trips.',
-    image: null,
-    url: 'https://github.com/BrookeLesniak/travel-wishlist',
+    desc: 'A travel wishlist app built with vanilla JS and claude. Browse destinations by region, save favorites, add personal notes and star ratings, and organize destinations into trips.',
+    image: wanderlustImg,
+    url: 'https://venerable-halva-c5da37.netlify.app/',
+    repo: 'https://github.com/BrookeLesniak/travel-wishlist',
   },
   {
     title: 'Rose & Reign',
-    desc: 'A multi-page static website for a hair salon featuring a services menu, gallery, booking page, and contact form — designed with a clean, elegant aesthetic.',
+    desc: 'A multi-page static website for a hair salon featuring a services menu, gallery, booking page, and contact form — created with claude and nanobanna API',
     image: roseAndReignImg,
-    url: 'https://github.com/BrookeLesniak/week-2-exercise',
+    url: 'https://deft-lamington-5e4af5.netlify.app/',
+    repo: 'https://github.com/BrookeLesniak/week-2-exercise',
   },
 ];
 
@@ -78,16 +84,28 @@ const Projects = () => {
             <div className="overlay-body">
               <h2>{activeProject.title}</h2>
               <p>{activeProject.desc}</p>
-              {activeProject.url && (
-                <a
-                  href={activeProject.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="test-btn"
-                >
-                  Test it out!
-                </a>
-              )}
+              <div className="overlay-actions">
+                {activeProject.url && (
+                  <a
+                    href={activeProject.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="test-btn"
+                  >
+                    Test it out!
+                  </a>
+                )}
+                {activeProject.repo && (
+                  <a
+                    href={activeProject.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="github-btn"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>

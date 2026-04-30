@@ -192,18 +192,36 @@
   align-items: flex-start;
 }
 
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+
 .overlay-body h2 {
   margin: 0;
   color: #4F023B;
   font-size: 1.75rem;
 }
 
-.overlay-body p {
-  margin: 0;
+.github-btn {
+  display: inline-block;
+  background: transparent;
+  color: #4F023B;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 2px solid #4F023B;
   font-family: 'Graphik', sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #333;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.github-btn:hover {
+  background: #4F023B;
+  color: white;
+  opacity: 0.9;
 }
 
 /* ── Responsive ── */
