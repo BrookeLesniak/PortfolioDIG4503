@@ -15,12 +15,13 @@
 }
 
 .projects-section h1 {
-  margin: 0;
-  padding-left: 16px;
+  margin: 0 0 24px;
+  padding-left: 4px;
   text-align: left;
   color: #4F023B;
 }
 
+/* ── Grid layouts ── */
 .projects-grid {
   display: grid;
   gap: 24px;
@@ -28,13 +29,14 @@
 }
 
 .web-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .art-grid {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* ── Base card ── */
 .project-card {
   background: #FBF9EF;
   border-radius: 20px;
@@ -48,14 +50,14 @@
 
 .project-card img {
   width: 100%;
-  height: 280px;
+  height: 220px;
   object-fit: cover;
   border-radius: 12px;
 }
 
 .project-card h3 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
 }
 
 .project-card p {
@@ -64,7 +66,34 @@
   font-size: 0.95rem;
 }
 
+/* ── Web card — clickable ── */
+.web-card {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.web-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(79, 2, 59, 0.12);
+}
+
+.web-card:focus-visible {
+  outline: 2px solid #4F023B;
+  outline-offset: 4px;
+}
+
+/* ── Placeholder for cards without a screenshot ── */
+.card-img-placeholder {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4F023B 0%, #2BB6A8 100%);
+  opacity: 0.25;
+}
+
+/* ── Test button ── */
 .test-btn {
+  display: inline-block;
   background: #2BB6A8;
   color: black;
   padding: 12px 28px;
@@ -72,7 +101,6 @@
   text-decoration: none;
   font-family: 'Graphik', sans-serif;
   font-weight: 500;
-  margin-top: 8px;
   transition: opacity 0.2s;
 }
 
@@ -80,9 +108,108 @@
   opacity: 0.8;
 }
 
+/* ── Overlay backdrop ── */
+.project-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: overlay-in 0.2s ease;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Overlay card ── */
+.project-overlay-card {
+  background: #FBF9EF;
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: card-up 0.25s ease;
+}
+
+@keyframes card-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.overlay-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: background 0.2s;
+}
+
+.overlay-close:hover {
+  background: #fff;
+}
+
+.overlay-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+  display: block;
+}
+
+.overlay-img-placeholder {
+  width: 100%;
+  height: 260px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(135deg, #4F023B 0%, #2BB6A8 100%);
+  opacity: 0.3;
+}
+
+.overlay-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.overlay-body h2 {
+  margin: 0;
+  color: #4F023B;
+  font-size: 1.75rem;
+}
+
+.overlay-body p {
+  margin: 0;
+  font-family: 'Graphik', sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #333;
+}
+
+/* ── Responsive ── */
 @media (max-width: 900px) {
   .web-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .art-grid {
@@ -91,6 +218,7 @@
 }
 
 @media (max-width: 600px) {
+  .web-grid,
   .art-grid {
     grid-template-columns: 1fr;
   }
